@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>Перекуп Симулятор</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="wallpaper" id="wallpaper"></div>
+        <div class="shade"></div>
+        <div class="statusbar">
+          <span id="clock">14:00</span>
+          <span class="status-icons">
+            <i class="bars"><b></b><b></b><b></b><b></b></i>
+            <i class="battery"><b></b></i>
+          </span>
+        </div>
+        <main class="screen-host" id="host"></main>
+        <div class="toasts" id="toasts"></div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

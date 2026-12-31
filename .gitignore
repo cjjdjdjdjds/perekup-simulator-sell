@@ -1,0 +1,17 @@
+# Godot
+.godot/
+game/.godot/
+export.cfg
+export_credentials.cfg
+*.translation
+
+# Сервер
+server/data/
+node_modules/
+npm-debug.log*
+
+# Служебное
+.arena/
+.DS_Store
+*.log
+docs/video-review/frames/
