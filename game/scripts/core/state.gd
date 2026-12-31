@@ -486,10 +486,10 @@ func spin_wheel(bet: int) -> void:
 func spin_slots(bet: int) -> void:
 	if not pay(bet):
 		return
-	var symbols := ["7", "BAR", "A", "K", "Q", "J"]
-	var a := symbols[randi() % symbols.size()]
-	var b := symbols[randi() % symbols.size()]
-	var c := symbols[randi() % symbols.size()]
+	var symbols: Array[String] = ["7", "BAR", "A", "K", "Q", "J"]
+	var a: String = symbols[randi() % symbols.size()]
+	var b: String = symbols[randi() % symbols.size()]
+	var c: String = symbols[randi() % symbols.size()]
 	var payout := 0
 	if a == b and b == c:
 		payout = bet * (7 if a == "7" else 5)

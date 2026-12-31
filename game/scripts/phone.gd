@@ -63,7 +63,6 @@ const ROUTES := {
 	"notary": {"script": ServicesApp, "prop": "mode", "value": "notary"},
 	"calculator": {"script": ServicesApp, "prop": "mode", "value": "calculator"},
 	"oracle": {"script": ServicesApp, "prop": "mode", "value": "oracle"},
-	"calculator": {"script": ServicesApp, "prop": "mode", "value": "calculator"},
 	"safe": {"script": ServicesApp, "prop": "mode", "value": "safe"},
 	"mandarin": {"script": MarketApp},
 }
