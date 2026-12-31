@@ -299,13 +299,26 @@ function save() {
   }
 }
 
+function mergeDeep(base, extra) {
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  for (const [key, value] of Object.entries(extra || {})) {
+    const current = base ? base[key] : undefined;
+    const bothObjects =
+      value && typeof value === "object" && !Array.isArray(value) &&
+      current && typeof current === "object" && !Array.isArray(current);
+    out[key] = bothObjects ? mergeDeep(current, value) : value;
+  }
+  return out;
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
-    if (!parsed || !parsed.profile) return false;
-    S = { ...newState(), ...parsed };
+    if (!parsed || typeof parsed !== "object") return false;
+    /* Старый сейв без новых полей не должен ломать игру: доливаем недостающее из дефолтов. */
+    S = mergeDeep(newState(), parsed);
     return true;
   } catch {
     return false;
@@ -2309,7 +2322,13 @@ const NET = { online: false, token: localStorage.getItem("perekup.token") || "",
 async function api(path, options = {}) {
   const headers = { "Content-Type": "application/json" };
   if (NET.token) headers.Authorization = `Bearer ${NET.token}`;
-  const response = await fetch(path, { ...options, headers });
+  let response;
+  try {
+    response = await fetch(path, { ...options, headers });
+  } catch {
+    NET.online = false;
+    return { ok: false, offline: true, error: "нет связи" };
+  }
   const data = await response.json().catch(() => ({}));
   if (response.status === 401) {
     NET.token = "";
@@ -2332,7 +2351,7 @@ async function authServer() {
     if (data.blob && data.blob.profile) {
       const serverMoney = Number(data.blob.profile.money || 0);
       if (serverMoney > S.profile.money) {
-        S = { ...S, ...data.blob };
+        S = mergeDeep(S, data.blob);
         toast("Прогресс синхронизирован", "green");
         render();
       }
