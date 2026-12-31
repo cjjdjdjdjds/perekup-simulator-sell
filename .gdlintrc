@@ -1,0 +1,6 @@
+max-line-length: 118
+max-public-methods: 60
+max-file-lines: 1200
+max-returns: 14
+disable:
+  - class-definitions-order

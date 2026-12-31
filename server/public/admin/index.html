@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админ-панель · Перекуп Симулятор</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span>
+          <strong>Перекуп</strong>
+          <span class="muted">админ-панель</span>
+        </span>
+      </div>
+      <div class="who" id="who">
+        <span class="muted">доступ по коду</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="login" class="card login">
+        <h1>Вход по коду</h1>
+        <p class="muted">
+          Владелец — код <b>5750</b>: видит всех игроков, выдаёт админку по ID и меняет коды.
+          Админ входит своим кодом и работает с деньгами и банами.
+        </p>
+        <form id="login-form" autocomplete="off">
+          <label for="code">Код доступа</label>
+          <div class="row">
+            <input id="code" name="code" inputmode="numeric" placeholder="5750" required />
+            <button type="submit" class="primary">Войти</button>
+          </div>
+          <p class="error" id="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <div id="panel" hidden>
+        <section class="grid">
+          <div class="card stat">
+            <span class="muted">игроков</span>
+            <strong id="stat-players">—</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted">с админкой</span>
+            <strong id="stat-admins">—</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted">в бане</span>
+            <strong id="stat-banned">—</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted">денег у игроков</span>
+            <strong id="stat-money">—</strong>
+          </div>
+        </section>
+
+        <section class="card issue">
+          <h2>Выдать админку по ID</h2>
+          <p class="muted">
+            Игрок вводит этот код в настройках телефона и получает админ-режим. Код можно сменить
+            в любой момент — старый перестанет работать.
+          </p>
+          <form id="grant-form" autocomplete="off">
+            <div class="grid-2">
+              <label>
+                ID игрока
+                <input id="grant-id" inputmode="numeric" placeholder="180364604" required />
+              </label>
+              <label>
+                Код для игрока
+                <input id="grant-code" placeholder="минимум 3 символа" required />
+              </label>
+            </div>
+            <button type="submit" class="primary">Выдать админку</button>
+            <p class="hint" id="grant-hint"></p>
+          </form>
+        </section>
+
+        <section class="card board">
+          <div class="board-head">
+            <h2>Игроки</h2>
+            <div class="row">
+              <input id="search" placeholder="поиск по ID или имени" />
+              <button id="reload" type="button">Обновить</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Имя</th>
+                  <th>Роль</th>
+                  <th class="num">Деньги</th>
+                  <th>Обновлён</th>
+                  <th class="actions">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="users"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card log">
+          <div class="board-head">
+            <h2>Журнал действий</h2>
+            <button id="reload-log" type="button">Обновить</button>
+          </div>
+          <ol id="logs"></ol>
+        </section>
+      </div>
+    </main>
+
+    <script src="./admin.js" type="module"></script>
+  </body>
+</html>

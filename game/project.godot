@@ -1,0 +1,44 @@
+; Engine configuration file.
+; Перекуп Симулятор — телефон, внутри которого живёт рынок.
+; Godot 4.8, GL Compatibility, портрет 576x1280.
+
+config_version=5
+
+[application]
+
+config/name="Перекуп Симулятор"
+config/description="Симулятор перекупа. Оболочка телефона, внутри — авторынок, кейсы, банк, служба и чёрный рынок."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.043, 0.047, 0.063, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Ui="*res://scripts/core/ui.gd"
+Data="*res://scripts/core/data.gd"
+State="*res://scripts/core/state.gd"
+Net="*res://scripts/core/net.gd"
+Router="*res://scripts/core/router.gd"
+
+[display]
+
+window/size/viewport_width=576
+window/size/viewport_height=1280
+window/size/window_width_override=460
+window/size/window_height_override=1020
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.047, 0.063, 1)
+textures/canvas_textures/default_texture_filter=1
