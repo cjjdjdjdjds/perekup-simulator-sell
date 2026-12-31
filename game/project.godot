@@ -38,6 +38,10 @@ theme/default_font_multichannel_signed_distance_field=true
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
+
+textures/vram_compression/import_s3tc_bptc=true
+
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.043, 0.047, 0.063, 1)

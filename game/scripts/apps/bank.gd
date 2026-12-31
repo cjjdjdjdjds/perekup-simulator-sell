@@ -116,7 +116,7 @@ func _deposits_block() -> Control:
 	var open_button := Ui.button("Открыть вклад", "ghost", 38)
 	open_button.add_theme_font_size_override("font_size", 13)
 	open_button.pressed.connect(func() -> void:
-		if State.bank_deposit(maksi(1000, int(State.money() / 2.0))):
+		if State.bank_deposit(maxi(1000, int(State.money() / 2.0))):
 			State.toast.emit("Вклад открыт", Ui.GREEN)
 		refresh())
 	deposit_in.add_child(open_button)
