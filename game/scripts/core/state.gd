@@ -4,7 +4,7 @@ extends Node
 signal changed
 signal toast(message: String, tone: Color)
 
-const SAVE_PATH := "user://perekup_save.json"
+const SAVE_PATH := "user://perekup_save_v2.json"
 const XP_PER_LEVEL := 46
 const MINUTES_PER_SECOND := 3
 const DAYS_IN_MONTH := 30
@@ -76,11 +76,11 @@ func invest_stocks() -> void:
 
 func new_profile() -> void:
 	profile = {
-		"id": randi_range(100000000, 999999999),
+		"id": 0,
 		"nickname": "Перекуп",
 		"level": 1,
 		"xp": 0,
-		"money": 62971,
+		"money": 0,
 		"cash": 0,
 		"piggy": 0,
 		"credit": 0,
@@ -90,6 +90,7 @@ func new_profile() -> void:
 		"is_admin": false,
 		"is_owner": false,
 		"code": "",
+		"token": "",
 		"agency": "army",
 		"rank": 0,
 		"shifts": 0,
@@ -485,10 +486,10 @@ func spin_wheel(bet: int) -> void:
 func spin_slots(bet: int) -> void:
 	if not pay(bet):
 		return
-	var symbols := ["7", "BAR", "A", "K", "Q", "J"]
-	var a := symbols[randi() % symbols.size()]
-	var b := symbols[randi() % symbols.size()]
-	var c := symbols[randi() % symbols.size()]
+	var symbols: Array[String] = ["7", "BAR", "A", "K", "Q", "J"]
+	var a: String = symbols[randi() % symbols.size()]
+	var b: String = symbols[randi() % symbols.size()]
+	var c: String = symbols[randi() % symbols.size()]
 	var payout := 0
 	if a == b and b == c:
 		payout = bet * (7 if a == "7" else 5)

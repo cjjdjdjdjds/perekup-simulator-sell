@@ -18,9 +18,11 @@ AUTOLOADS = {
     "Data": ROOT / "scripts/core/data.gd",
     "State": ROOT / "scripts/core/state.gd",
     "Net": ROOT / "scripts/core/net.gd",
+    # не автозагрузка, а статический класс через class_name — проверяем так же
+    "Anim": ROOT / "scripts/core/anim.gd",
 }
 
-FUNC_RE = re.compile(r"^func ([A-Za-z_][A-Za-z0-9_]*)", re.M)
+FUNC_RE = re.compile(r"^(?:static )?func ([A-Za-z_][A-Za-z0-9_]*)", re.M)
 CONST_RE = re.compile(r"^(?:const|var) ([A-Za-z_][A-Za-z0-9_]*)", re.M)
 SIGNAL_RE = re.compile(r"^signal ([A-Za-z_][A-Za-z0-9_]*)", re.M)
 

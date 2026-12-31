@@ -135,6 +135,9 @@ function renderUsers() {
     actions.append(
       button("+100 тыс", () => act({ action: "money", id: user.id, amount: 100000 })),
       button("Выдать код", () => quickGrant(user.id)),
+      ...(user.role !== "player"
+        ? [button("Снять админку", () => act({ action: "revoke", id: user.id }), true)]
+        : []),
       button(user.banned ? "Разбанить" : "Забанить", () =>
         act({ action: "ban", id: user.id, banned: !user.banned })
       , true),
