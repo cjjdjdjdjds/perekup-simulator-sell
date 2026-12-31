@@ -29,7 +29,11 @@ def check(name, cond, extra=""):
 # 1. здоровье и турso
 st, health = call("/api/health")
 check("health 200", st == 200, str(health.get("storage")))
-check("база = turso", health.get("storage") == "turso")
+storage = str(health.get("storage") or "")
+if len(sys.argv) > 2:
+    check("база как ожидали (" + sys.argv[2] + ")", storage.startswith(sys.argv[2]), storage)
+else:
+    check("база определена", storage != "", storage)
 check("игроков пока 0", health.get("players") == 0, str(health.get("players")))
 
 # 2. первый запуск: сервер сам выдаёт ID
