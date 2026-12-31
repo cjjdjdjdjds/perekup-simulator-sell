@@ -459,6 +459,11 @@ def admin_panel(filename: str = "index.html"):
     return send_from_directory(PUBLIC_DIR / "admin", filename)
 
 
+@app.get("/fonts/<path:filename>")
+def fonts(filename: str):
+    return send_from_directory(PUBLIC_DIR / "fonts", filename)
+
+
 @app.after_request
 def cors(response):
     response.headers["Access-Control-Allow-Origin"] = "*"
