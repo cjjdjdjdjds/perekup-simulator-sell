@@ -5,7 +5,9 @@ extends Node
 signal status_changed(is_online: bool)
 signal admin_state(role: String)
 
-const DEFAULT_URL := "http://127.0.0.1:8080"
+## Адрес сервера на Flask (папка server/). В сборке APK укажите адрес вашего хостинга.
+## Можно переопределить переменной окружения PEREKUP_API, не трогая код.
+const DEFAULT_URL := "http://127.0.0.1:5000"
 
 var base_url := DEFAULT_URL
 var online := false
@@ -15,6 +17,7 @@ var last_error := ""
 var last_sync_day := 0
 
 var _push_timer: Timer
+var registered := false
 
 
 func _ready() -> void:
@@ -23,6 +26,12 @@ func _ready() -> void:
 	_push_timer.one_shot = true
 	_push_timer.timeout.connect(_push_now)
 	add_child(_push_timer)
+
+
+func _ready_overrides() -> void:
+	var env := OS.get_environment("PEREKUP_API")
+	if env != "":
+		base_url = env.strip_edges().trim_suffix("/")
 
 
 func set_base_url(value: String) -> void:
@@ -76,20 +85,44 @@ func ping() -> void:
 
 
 func login() -> Dictionary:
+	_ready_overrides()
+	var known_id := int(State.profile.get("id", 0))
 	var result := await _request("/api/auth", HTTPClient.METHOD_POST, {
-		"id": int(State.profile.get("id", 0)),
+		"id": known_id,
 		"nickname": str(State.profile.get("nickname", "")),
 		"code": str(State.profile.get("code", "")),
 	})
+	if not bool(result.get("ok", false)):
+		return result
+
+	# Сервер — источник ID: он выдаёт номер, по которому владелец даёт админку.
+	var server_id := int(result.get("id", 0))
+	var fresh := server_id > 0 and server_id != known_id
+	if server_id > 0:
+		State.profile["id"] = server_id
+	if result.has("token"):
+		token = str(result["token"])
+		State.profile["token"] = token
 	if result.has("role"):
 		role = str(result["role"])
 		admin_state.emit(role)
-		if result.has("token"):
-			token = str(result["token"])
-	if result.has("blob") and result["blob"] is Dictionary:
-		var blob: Dictionary = result["blob"]
-		if blob.has("profile"):
-			State.restore(blob)
+	if result.has("money") and known_id == 0:
+		State.profile["money"] = int(result["money"])
+	if result.has("level") and known_id == 0:
+		State.profile["level"] = int(result["level"])
+
+	var blob: Variant = result.get("blob")
+	if blob is Dictionary and (blob as Dictionary).has("profile"):
+		State.restore(blob)
+	State.save_game()
+	State.changed.emit()
+
+	if fresh and not registered:
+		registered = true
+		State.toast.emit("Ваш ID: " + str(server_id), Ui.AMBER)
+		State.toast.emit("Назовите его владельцу — по нему выдадут админку", Ui.MUTED)
+	elif bool(result.get("banned", false)):
+		State.toast.emit("Аккаунт заблокирован", Ui.RED)
 	return result
 
 

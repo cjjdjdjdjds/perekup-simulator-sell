@@ -131,6 +131,12 @@ func _open(case_id: String, count: int) -> void:
 	if drops.size() > 6:
 		drops = drops.slice(0, 6)
 	refresh()
+	Anim.flash(self, 0.45)
+	var first_block := body.get_child(0)
+	if first_block is Control:
+		Anim.pop(first_block as Control)
+	if gained >= 100000:
+		State.toast.emit("Крупный дроп: " + Ui.money(gained), Ui.AMBER)
 
 
 func _last_drops() -> Control:

@@ -185,6 +185,7 @@ func button(text_value: String, kind: String = "primary", height: int = 46) -> B
 	node.add_theme_color_override("font_hover_color", tone)
 	node.add_theme_color_override("font_pressed_color", tone)
 	node.add_theme_color_override("font_disabled_color", Color(tone.r, tone.g, tone.b, 0.45))
+	Anim.tap(node)
 	return node
 
 
@@ -406,8 +407,10 @@ func on_tap(node: Control, callable: Callable) -> void:
 	node.mouse_filter = Control.MOUSE_FILTER_STOP
 	node.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			Anim.press(node)
 			callable.call()
 		elif event is InputEventScreenTouch and event.pressed:
+			Anim.press(node)
 			callable.call()
 	)
 
@@ -420,6 +423,7 @@ func tap(content: Control, callable: Callable) -> Button:
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		node.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	node.pressed.connect(callable)
+	Anim.tap(node)
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.add_child(content)

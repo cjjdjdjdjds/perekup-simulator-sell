@@ -14,6 +14,7 @@ var body: VBoxContainer
 var footer: VBoxContainer
 
 var _scroll: ScrollContainer
+var _add_seq := 0
 
 
 func _ready() -> void:
@@ -87,6 +88,9 @@ func build() -> void:
 
 func add(node: Node) -> Node:
 	body.add_child(node)
+	if node is Control:
+		Anim.enter(node as Control, minf(0.26, float(_add_seq) * 0.035))
+		_add_seq += 1
 	return node
 
 
@@ -97,6 +101,7 @@ func section(text_value: String) -> Label:
 
 
 func refresh() -> void:
+	_add_seq = 0
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()

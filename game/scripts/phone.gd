@@ -88,7 +88,7 @@ func _ready() -> void:
 	State.changed.connect(_on_state_changed)
 	Net.status_changed.connect(_on_net_status)
 	Net.schedule_push()
-	Net.ping()
+	Net.login()
 
 
 func _build_background() -> void:
@@ -226,6 +226,7 @@ func open_app(app_id: String) -> void:
 		screen = soon
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_app_layer.add_child(screen)
+	Anim.screen_in(screen)
 	_open_screens.append(screen)
 
 
@@ -234,7 +235,7 @@ func close_top_screen() -> void:
 		return
 	var screen: Control = _open_screens.pop_back()
 	if is_instance_valid(screen):
-		screen.queue_free()
+		Anim.screen_out(screen)
 
 
 func show_toast(message: String, tone: Color) -> void:
@@ -249,6 +250,7 @@ func show_toast(message: String, tone: Color) -> void:
 	box.add_child(label_node)
 	box.modulate = Color(1, 1, 1, 0)
 	_toast_box.add_child(box)
+	Anim.pop(box)
 	var tween := create_tween()
 	tween.tween_property(box, "modulate:a", 1.0, 0.15)
 	tween.tween_interval(2.2)

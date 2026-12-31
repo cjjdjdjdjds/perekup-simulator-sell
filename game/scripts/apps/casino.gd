@@ -74,21 +74,27 @@ func _slots_block() -> Control:
 	var box := Ui.card(18, Ui.CARD, 16)
 	var stack := Ui.col(10)
 	var reels := Ui.row(8)
+	var letters: Array = []
 	for symbol in ["7", "BAR", "A"]:
 		var cell := Ui.card(12, Ui.CARD_HI, 14)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var letter := Ui.label(symbol, 26, Ui.AMBER, "bold")
 		letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.add_child(letter)
+		letters.append(letter)
 		reels.add_child(cell)
 	stack.add_child(reels)
 	var spin := Ui.button("Крутить за " + Ui.money_short(bet), "primary", 44)
 	spin.pressed.connect(func() -> void:
-		State.spin_slots(bet)
-		history.push_front("777: ставка " + Ui.money_short(bet))
-		if history.size() > 5:
-			history = history.slice(0, 5)
-		refresh())
+		if spin.disabled:
+			return
+		spin.disabled = true
+		Anim.roll_symbols(letters, ["7", "BAR", "A", "★", "♦", "🍒"], func() -> void:
+			State.spin_slots(bet)
+			history.push_front("777: ставка " + Ui.money_short(bet))
+			if history.size() > 5:
+				history = history.slice(0, 5)
+			refresh()))
 	stack.add_child(spin)
 	box.add_child(stack)
 	return box
@@ -109,11 +115,16 @@ func _wheel_block() -> Control:
 	stack.add_child(segments)
 	var spin := Ui.button("Крутить за " + Ui.money_short(bet), "primary", 44)
 	spin.pressed.connect(func() -> void:
-		State.spin_wheel(bet)
-		history.push_front("Колесо: ставка " + Ui.money_short(bet))
-		if history.size() > 5:
-			history = history.slice(0, 5)
-		refresh())
+		if spin.disabled:
+			return
+		spin.disabled = true
+		var pull := func() -> void:
+			State.spin_wheel(bet)
+			history.push_front("Колесо: ставка " + Ui.money_short(bet))
+			if history.size() > 5:
+				history = history.slice(0, 5)
+			refresh()
+		Anim.spin_wheel(segments, 2, 1.0, pull))
 	stack.add_child(spin)
 	box.add_child(stack)
 	return box

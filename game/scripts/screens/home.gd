@@ -4,6 +4,8 @@ extends Control
 signal open_app(app_id: String)
 
 var _money_label: Label
+var _id_label: Label
+var _shown_money := -1
 var _level_label: Label
 var _xp_label: Label
 var _auction_label: Label
@@ -108,7 +110,8 @@ func _level_card() -> Control:
 	var text_stack := Ui.col(1)
 	text_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text_stack.add_child(Ui.label("Уровень", 11, Ui.MUTED, "semi"))
-	text_stack.add_child(Ui.label("ID " + str(int(State.profile.get("id", 0))), 10, Ui.DIM))
+	_id_label = Ui.label("ID " + str(int(State.profile.get("id", 0))), 10, Ui.DIM)
+	text_stack.add_child(_id_label)
 	head.add_child(text_stack)
 	stack.add_child(head)
 	_xp_label = Ui.label("", 10, Ui.DIM)
@@ -254,7 +257,16 @@ func _on_tick() -> void:
 func _refresh_widgets() -> void:
 	if _money_label == null:
 		return
-	_money_label.text = Ui.money(State.money())
+	var money_now := State.money()
+	if _shown_money < 0:
+		_money_label.text = Ui.money(money_now)
+	elif money_now != _shown_money:
+		Anim.count_money(_money_label, _shown_money, money_now)
+		if money_now > _shown_money:
+			Anim.pop(_money_label)
+	_shown_money = money_now
+	if _id_label != null:
+		_id_label.text = "ID " + str(int(State.profile.get("id", 0)))
 	_level_label.text = str(int(State.profile.get("level", 1)))
 	_xp_label.text = "%d / %d XP" % [int(State.profile.get("xp", 0)), State.xp_need()]
 	_auction_label.text = "Новый через " + Ui.clock_text(int(_next_lot / 60.0)) + ":" + "%02d" % (_next_lot % 60)
