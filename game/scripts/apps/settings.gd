@@ -25,7 +25,6 @@ func build() -> void:
 	add(_code_block())
 	add(_clubs_block())
 	add(_danger_block())
-	add(note("Код владельца — 5750. Владелец выдаёт админку другим игрокам по ID в админ-панели."))
 	_footer()
 
 
@@ -58,27 +57,15 @@ func _profile_card() -> Control:
 func _server_block() -> Control:
 	var box := Ui.card(16, Ui.CARD, 14)
 	var stack := Ui.col(8)
-	stack.add_child(Ui.label("Сервер", 12, Ui.DIM, "semi"))
+	stack.add_child(Ui.label("Связь", 12, Ui.DIM, "semi"))
 	var status := Ui.row(8)
-	status.add_child(Ui.pill("онлайн" if Net.online else "офлайн", Ui.GREEN if Net.online else Ui.RED))
-	status.add_child(Ui.label(server_status if server_status != "" else Net.last_error, 11, Ui.DIM))
+	status.add_child(Ui.pill("на связи" if Net.online else "офлайн", Ui.GREEN if Net.online else Ui.RED))
+	status.add_child(Ui.label("Сделки, чаты и таблица игроков", 11, Ui.DIM))
 	stack.add_child(status)
-	var url_field := Ui.field("http://127.0.0.1:8080")
-	url_field.text = Net.base_url
-	stack.add_child(url_field)
-	var actions := Ui.row(8)
-	var apply_button := Ui.button("Сохранить адрес", "ghost", 40)
-	apply_button.add_theme_font_size_override("font_size", 12)
-	apply_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	apply_button.pressed.connect(func() -> void:
-		Net.set_base_url(url_field.text)
-		State.toast.emit("Адрес сервера: " + Net.base_url, Ui.MUTED))
-	actions.add_child(apply_button)
-	var check := Ui.button("Проверить", "primary", 40)
+	var check := Ui.button("Проверить связь", "ghost", 38)
 	check.add_theme_font_size_override("font_size", 12)
 	check.pressed.connect(_check_server)
-	actions.add_child(check)
-	stack.add_child(actions)
+	stack.add_child(check)
 	box.add_child(stack)
 	return box
 
@@ -87,7 +74,7 @@ func _code_block() -> Control:
 	var box := Ui.card(16, Ui.CARD, 14)
 	var stack := Ui.col(8)
 	stack.add_child(Ui.label("Код доступа", 12, Ui.DIM, "semi"))
-	stack.add_child(Ui.label("Владелец: 5750. Админ: код, который выдал владелец.", 11, Ui.MUTED))
+	stack.add_child(Ui.label("Код выдаёт администрация. Без кода доступны обычные функции.", 11, Ui.MUTED))
 	var code_field := Ui.field("Код")
 	stack.add_child(code_field)
 	var enter := Ui.button("Войти по коду", "primary", 42)
@@ -110,9 +97,7 @@ func _check_server() -> void:
 
 func _apply_code(code: String) -> void:
 	var clean := code.strip_edges()
-	var result := State.apply_role(clean)
-	if bool(result.get("ok", false)):
-		await Net.admin_login(clean)
+	await State.apply_role(clean)
 	refresh()
 
 
@@ -162,8 +147,8 @@ func _footer() -> void:
 	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	home.pressed.connect(close)
 	actions.add_child(home)
-	var admin := Ui.button("Админка", "ghost", 46)
-	admin.pressed.connect(func() -> void:
-		State.toast.emit("Админ-панель — на главном экране", Ui.MUTED))
-	actions.add_child(admin)
+	var support := Ui.button("Поддержка", "ghost", 46)
+	support.pressed.connect(func() -> void:
+		State.toast.emit("Напишите в «Телегу» — администрация ответит", Ui.MUTED))
+	actions.add_child(support)
 	set_footer([actions])

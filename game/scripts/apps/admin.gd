@@ -1,5 +1,5 @@
 extends AppScreen
-## Админ-панель внутри игры. Код 5750 — владелец: все права, выдача админок по ID.
+## Админ-панель внутри игры. Доступ открывается кодом администрации (проверяет сервер).
 ## Все изменения уходят на сервер; без сервера остаются только локальные возможности.
 
 var users: Array = []
@@ -34,7 +34,7 @@ func _login_block() -> Control:
 	var box := Ui.card(18, Ui.CARD, 16)
 	var stack := Ui.col(10)
 	stack.add_child(Ui.label("Доступ только по коду", 16, Ui.TEXT, "bold"))
-	stack.add_child(Ui.label("Код владельца — 5750. Он открывает все права и выдачу админок.", 12, Ui.MUTED))
+	stack.add_child(Ui.label("Доступ есть только у администрации проекта.", 12, Ui.MUTED))
 	var code_field := Ui.field("Код доступа")
 	stack.add_child(code_field)
 	var enter := Ui.button("Войти", "primary", 44)
@@ -46,10 +46,9 @@ func _login_block() -> Control:
 
 
 func _login(code: String) -> void:
-	var result := State.apply_role(code.strip_edges())
+	var result := await State.apply_role(code.strip_edges())
 	if bool(result.get("ok", false)):
-		await Net.admin_login(code.strip_edges())
-		status_line = "сервер: " + str(Net.role)
+		status_line = "доступ: " + ("владелец" if bool(result.get("owner", false)) else "админ")
 	refresh()
 
 
@@ -162,7 +161,7 @@ func _users_block() -> Control:
 	head.add_child(reload_button)
 	stack.add_child(head)
 	if users.is_empty():
-		stack.add_child(Ui.label("Список пуст: сервер не отвечает или игроков ещё нет.", 11, Ui.DIM))
+		stack.add_child(Ui.label("Пока никого нет.", 11, Ui.DIM))
 	for user in users:
 		stack.add_child(_user_row(user))
 	box.add_child(stack)
@@ -234,8 +233,8 @@ func _footer() -> void:
 	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	home.pressed.connect(close)
 	actions.add_child(home)
-	var web := Ui.button("Веб-панель", "ghost", 46)
-	web.pressed.connect(func() -> void:
-		State.toast.emit("Веб-панель: " + Net.base_url + "/admin", Ui.MUTED))
-	actions.add_child(web)
+	var close_button := Ui.button("Настройки", "ghost", 46)
+	close_button.pressed.connect(func() -> void:
+		Router.open("settings"))
+	actions.add_child(close_button)
 	set_footer([actions])

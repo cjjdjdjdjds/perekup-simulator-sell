@@ -1,7 +1,7 @@
 extends AppScreen
 ## Заглушка для приложений, механика которых появится в следующих итерациях.
 
-var body_text := "Приложение уже в телефоне, механика — на подходе."
+var body_text := "Раздел на профилактике: сервис откроется в ближайшее время."
 
 
 func _init() -> void:
@@ -20,10 +20,9 @@ func build() -> void:
 	var stack := Ui.col(8)
 	stack.add_child(Ui.label(title_text, 18, Ui.TEXT, "bold"))
 	stack.add_child(Ui.label(body_text, 12, Ui.MUTED))
-	stack.add_child(Ui.key_value("Статус", "в очереди", Ui.AMBER))
+	stack.add_child(Ui.key_value("Статус", "обслуживание", Ui.AMBER))
 	box.add_child(stack)
 	add(box)
-	add(note("Каркас приложения уже есть: экран, шапка, меню и стили. Осталось добавить механику."))
 	_footer()
 
 

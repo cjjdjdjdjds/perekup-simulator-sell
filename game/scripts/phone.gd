@@ -5,6 +5,7 @@ const HomeScreen := preload("res://scripts/screens/home.gd")
 const FolderScreen := preload("res://scripts/apps/folder.gd")
 const SoonScreen := preload("res://scripts/apps/soon.gd")
 
+const SearchApp := preload("res://scripts/apps/search.gd")
 const BankApp := preload("res://scripts/apps/bank.gd")
 const AutotorgApp := preload("res://scripts/apps/autotorg.gd")
 const MarketApp := preload("res://scripts/apps/market.gd")
@@ -25,6 +26,7 @@ const StreetApp := preload("res://scripts/apps/street.gd")
 const ServicesApp := preload("res://scripts/apps/services.gd")
 
 const ROUTES := {
+	"search": {"script": SearchApp},
 	"bank": {"script": BankApp},
 	"autotorg": {"script": AutotorgApp},
 	"market": {"script": MarketApp},
@@ -61,7 +63,8 @@ const ROUTES := {
 	"notary": {"script": ServicesApp, "prop": "mode", "value": "notary"},
 	"calculator": {"script": ServicesApp, "prop": "mode", "value": "calculator"},
 	"oracle": {"script": ServicesApp, "prop": "mode", "value": "oracle"},
-	"safe": {"script": SettingsApp},
+	"calculator": {"script": ServicesApp, "prop": "mode", "value": "calculator"},
+	"safe": {"script": ServicesApp, "prop": "mode", "value": "safe"},
 	"mandarin": {"script": MarketApp},
 }
 
@@ -259,9 +262,8 @@ func _on_state_changed() -> void:
 	Net.schedule_push()
 
 
-func _on_net_status(is_online: bool) -> void:
-	if is_online:
-		show_toast("Сервер на связи", Ui.GREEN)
+func _on_net_status(_is_online: bool) -> void:
+	pass
 
 
 func _process(_delta: float) -> void:

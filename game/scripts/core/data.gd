@@ -46,10 +46,9 @@ const FOLDER_APPS := {
 	"azart": [
 		{"id": "slots", "title": "777"},
 		{"id": "wheel", "title": "Колесо"},
-		{"id": "race", "title": "Заезд"},
+
 		{"id": "mandarin", "title": "Мандаринка"},
 		{"id": "upgrader", "title": "Upgrader"},
-		{"id": "numbers", "title": "Номера"},
 	],
 	"street": [
 		{"id": "fight", "title": "Бойцовский клуб"},

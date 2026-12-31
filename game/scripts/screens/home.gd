@@ -226,7 +226,7 @@ func _search_pill() -> Control:
 	var center := CenterContainer.new()
 	center.add_child(box)
 	Ui.on_tap(box, func() -> void:
-		State.toast.emit("Поиск по приложениям — в следующем обновлении", Ui.MUTED))
+		open_app.emit("search"))
 	return center
 
 

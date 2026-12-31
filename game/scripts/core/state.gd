@@ -532,18 +532,20 @@ func buy_black_market(index: int) -> void:
 
 
 func apply_role(code: String) -> Dictionary:
-	if code == "5750":
-		profile["is_owner"] = true
-		profile["is_admin"] = true
-		profile["code"] = code
-		toast.emit("Режим владельца включён", Ui.AMBER)
-		nudge("")
-		return {"ok": true, "owner": true}
-	if profile.get("is_admin", false) and str(profile.get("code", "")) == code:
-		toast.emit("Админ-режим подтверждён", Ui.AMBER)
-		return {"ok": true, "owner": false}
-	toast.emit("Код не подходит", Ui.RED)
-	return {"ok": false}
+	var clean := code.strip_edges()
+	if clean == "":
+		toast.emit("Нужен код доступа", Ui.RED)
+		return {"ok": false}
+	var result := await Net.admin_login(clean)
+	if not bool(result.get("ok", false)):
+		toast.emit("Код не подходит", Ui.RED)
+		return {"ok": false}
+	var role := str(result.get("role", "admin"))
+	profile["is_admin"] = true
+	profile["is_owner"] = role == "owner"
+	toast.emit("Открыт полный доступ владельца" if role == "owner" else "Админ-доступ открыт", Ui.AMBER)
+	nudge("")
+	return {"ok": true, "owner": role == "owner"}
 
 
 func grant_admin(target_id: int, code: String) -> void:

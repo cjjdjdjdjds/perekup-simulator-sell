@@ -23,6 +23,8 @@ func build() -> void:
 		_notary_block()
 	elif mode == "oracle":
 		_oracle_block()
+	elif mode == "safe":
+		_safe_block()
 	else:
 		_calculator_block()
 	_footer()
@@ -179,6 +181,30 @@ func _calculator_block() -> void:
 	stack.add_child(Ui.key_value("Недвижимость", Ui.money(realty_value)))
 	stack.add_child(Ui.key_value("Капитал", Ui.money(State.net_worth()), Ui.GREEN))
 	stack.add_child(Ui.label("Прибыль считается по рынку: износ и тюнинг меняют цену машины.", 11, Ui.DIM))
+	box.add_child(stack)
+	add(box)
+
+
+func _safe_block() -> void:
+	var box := Ui.card(18, Color("161a20"), 16)
+	var stack := Ui.col(8)
+	stack.add_child(Ui.label("Сейф", 18, Ui.TEXT, "bold"))
+	stack.add_child(Ui.label("Деньги вне счёта: их не видно в банке и не спишут по кредиту.", 12, Ui.MUTED))
+	stack.add_child(Ui.key_value("В сейфе", Ui.money(int(State.profile.get("piggy", 0))), Ui.GREEN))
+	var actions := Ui.row(8)
+	var put := Ui.button("Положить 100 тыс", "primary", 42)
+	put.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	put.pressed.connect(func() -> void:
+		if State.bank_deposit(100000):
+			State.toast.emit("В сейф: 100 000 ₽", Ui.GREEN)
+		refresh())
+	actions.add_child(put)
+	var take := Ui.button("Забрать всё", "ghost", 42)
+	take.pressed.connect(func() -> void:
+		State.bank_withdraw(int(State.profile.get("piggy", 0)))
+		refresh())
+	actions.add_child(take)
+	stack.add_child(actions)
 	box.add_child(stack)
 	add(box)
 

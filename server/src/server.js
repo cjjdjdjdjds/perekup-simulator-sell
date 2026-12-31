@@ -23,6 +23,12 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const publicDir = join(here, "..", "public");
+try {
+  process.loadEnvFile(new URL("../.env", import.meta.url).pathname);
+} catch {
+  /* файла .env нет — работаем на значениях по умолчанию */
+}
+
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || "0.0.0.0";
 
@@ -322,7 +328,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (pathname === "/") {
-      res.writeHead(302, { Location: "/admin/" });
+      res.writeHead(302, { Location: "/game/" });
       res.end();
       return;
     }
@@ -333,6 +339,9 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Перекуп-сервер: http://${HOST}:${PORT}/admin/`);
-  console.log(`Код владельца: ${OWNER_CODE === "5750" ? "5750" : "(из переменной OWNER_CODE)"}`);
+  console.log(`Игра: http://${HOST}:${PORT}/game/`);
+  console.log(`Админ-панель: http://${HOST}:${PORT}/admin/`);
+  if (!process.env.OWNER_CODE) {
+    console.log("Код владельца не задан в окружении — используется значение по умолчанию.");
+  }
 });
