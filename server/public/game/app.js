@@ -2329,7 +2329,12 @@ async function api(path, options = {}) {
     NET.online = false;
     return { ok: false, offline: true, error: "нет связи" };
   }
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => null);
+  if (data === null) {
+    /* Ответ не JSON — значит запрос ушёл не на сервер (статичный хостинг без API). */
+    NET.online = false;
+    return { ok: false, offline: true, error: "нет связи" };
+  }
   if (response.status === 401) {
     NET.token = "";
     localStorage.removeItem("perekup.token");
